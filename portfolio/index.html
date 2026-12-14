@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Amine — From Tunisia to Germany</title>
+  <meta name="claude:search" content="An interactive road-trip portfolio and CV. You drive a little red car from Tunisia, cross the Mediterranean by ferry and arrive in Germany, stopping at road signs that tell each chapter of a life and career. Includes a classic printable CV in English, German, French and Arabic.">
+  <meta name="description" content="Interactive portfolio and CV: a road trip from Tunisia to Germany." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <div>
+        <strong id="p-name"></strong>
+        <small id="p-role"></small>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-view="game" role="tab" data-i18n="game"></button>
+      <button class="tab" data-view="cv" role="tab" data-i18n="cv"></button>
+    </nav>
+    <div class="langs" aria-label="Language">
+      <button data-lang="en">EN</button>
+      <button data-lang="de">DE</button>
+      <button data-lang="fr">FR</button>
+      <button data-lang="ar">ع</button>
+    </div>
+  </header>
+
+  <!-- ================= GAME ================= -->
+  <main id="view-game" class="view active">
+    <div class="stage">
+      <canvas id="game" aria-label="Road trip game"></canvas>
+
+      <div class="hud">
+        <div class="hud-chip"><b id="hud-km">0</b> <span data-i18n="km"></span></div>
+        <div class="hud-chip"><b id="hud-stops">0</b>/<span id="hud-stops-total"></span> <span data-i18n="stops"></span></div>
+        <div class="hud-chip"><b id="hud-skills">0</b> <span data-i18n="skills"></span></div>
+        <button class="hud-chip hud-btn" id="btn-auto"><span data-i18n="auto"></span>: <b id="auto-state">OFF</b></button>
+      </div>
+
+      <div class="progress">
+        <span class="flag">🇹🇳 <span data-i18n="from"></span></span>
+        <div class="track"><div class="fill" id="prog-fill"></div><div class="dots" id="prog-dots"></div><div class="car-mark" id="prog-car">🚗</div></div>
+        <span class="flag"><span data-i18n="to"></span> 🇩🇪</span>
+      </div>
+
+      <!-- start screen -->
+      <div class="overlay" id="start">
+        <div class="card start-card">
+          <div class="big-emoji">🇹🇳 ➜ 🇩🇪</div>
+          <h1 id="start-name"></h1>
+          <p id="start-intro"></p>
+          <button class="btn primary" id="btn-play" data-i18n="play"></button>
+          <p class="hint" data-i18n="hint"></p>
+        </div>
+      </div>
+
+      <!-- milestone card -->
+      <div class="overlay hidden" id="stop">
+        <div class="card stop-card">
+          <div class="stop-head">
+            <span class="stop-icon" id="s-icon"></span>
+            <div>
+              <div class="stop-year" id="s-year"></div>
+              <div class="stop-place" id="s-place"></div>
+            </div>
+          </div>
+          <h2 id="s-title"></h2>
+          <p id="s-text"></p>
+          <div class="tags" id="s-tags"></div>
+          <div class="stop-actions">
+            <a class="btn ghost hidden" id="s-link" target="_blank" rel="noopener" data-i18n="project"></a>
+            <button class="btn primary" id="btn-cont" data-i18n="cont"></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- finish -->
+      <div class="overlay hidden" id="finish">
+        <div class="card start-card">
+          <div class="big-emoji">🏁</div>
+          <h1 data-i18n="finishT"></h1>
+          <p data-i18n="finishP"></p>
+          <div class="stop-actions center">
+            <button class="btn ghost" id="btn-replay" data-i18n="replay"></button>
+            <button class="btn primary" id="btn-to-cv" data-i18n="openCv"></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- touch controls -->
+      <div class="touch">
+        <button id="t-brake" aria-label="Brake">◀</button>
+        <button id="t-gas" aria-label="Drive">▶</button>
+      </div>
+    </div>
+
+    <section class="log">
+      <h3 data-i18n="journeyLog"></h3>
+      <ol id="log-list"></ol>
+    </section>
+  </main>
+
+  <!-- ================= CV ================= -->
+  <main id="view-cv" class="view">
+    <article class="cv" id="cv"></article>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
