@@ -16,9 +16,9 @@ Built with Vite + TypeScript. No framework, no runtime dependencies.
 | Project feed graphics and hero silhouette | `src/art.ts` |
 | Colours, fonts, layout | `src/style.css` (site), `src/cv.css` (CV) |
 
-**Photo:** put e.g. `portrait.jpg` (4:5, about 960×1200) in `public/` and set `photo: 'portrait.jpg'` in `src/config.ts`. Without one, an "AG" monogram is shown.
+**Photo:** `public/portrait.webp` (taken from the Word CV) is set in `src/config.ts`. To change it, replace the file; a square, round-cropped image works best. The face box position is `.face` in `src/style.css`.
 
-The phone number, home address and date of birth from the Word CV are deliberately **not** on the site.
+The phone number, home address, date of birth and nationality from the Word CV are deliberately **not** on the site.
 
 ## Run locally
 

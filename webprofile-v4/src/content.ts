@@ -20,14 +20,16 @@ export const PROJECTS = [
 ] as const;
 
 export const JOBS = [
-  { period: '10/2025 –', org: 'Bosch Rexroth AG, Ulm' },
-  { period: '01/2024 – 10/2025', org: 'Bosch Rexroth AG, Ulm' },
-  { period: '06/2023 – 12/2023', org: 'Bosch Rexroth AG, Ulm' },
-  { period: '07/2023 – 11/2023', org: 'Universitätsklinikum Ulm' },
-  { period: '03/2022 – 04/2023', org: 'Liebherr-Digital Development Center, Ulm' },
-  { period: '09/2019 – 03/2022', org: 'Elektrobit Automotive GmbH, Ulm' },
-  { period: '03/2019 – 08/2019', org: 'Daimler TSS GmbH, Ulm' },
-  { period: '11/2017 – 02/2019', org: 'Continental ADC GmbH, Lindau / Ulm' }
+  { period: "10/2025 –", org: "Bosch Rexroth AG, Ulm" },
+  { period: "01/2024 – 10/2025", org: "Bosch Rexroth AG, Ulm" },
+  { period: "06/2023 – 12/2023", org: "Bosch Rexroth AG, Ulm" },
+  { period: "07/2023 – 11/2023", org: "Universitätsklinikum Ulm" },
+  { period: "02/2023 – 04/2023", org: "Liebherr-Digital Development Center GmbH, Ulm" },
+  { period: "03/2022 – 08/2022", org: "Liebherr-Digital Development Center GmbH, Ulm" },
+  { period: "09/2019 – 03/2022", org: "Elektrobit Automotive GmbH, Ulm" },
+  { period: "04/2020 – 09/2020", org: "Elektrobit Automotive GmbH, Ulm" },
+  { period: "03/2019 – 08/2019", org: "Daimler TSS GmbH, Ulm" },
+  { period: "11/2017 – 02/2019", org: "Continental ADC Automotive Distance Control Systems GmbH, Lindau / Ulm" }
 ];
 
 export const EDU_PERIODS = ['10/2025 –', '04/2021 – 12/2023', '03/2016 – 01/2021', '09/2010 – 06/2014'];
@@ -58,7 +60,7 @@ export interface Text {
   stats: string[];
   focus: { title: string; sub: string; items: { t: string; d: string }[] };
   work: { title: string; sub: string; items: { meta: string; t: string; d: string }[] };
-  exp: { title: string; sub: string; current: string; items: { role: string; d: string }[] };
+  exp: { title: string; sub: string; current: string; items: { role: string; points: string[] }[] };
   edu: { title: string; items: { degree: string; detail: string; grade: string }[] };
   research: { title: string; submitted: string; awards: string[] };
   skills: { title: string; groups: string[]; programming: string; languages: string };
@@ -97,25 +99,56 @@ const en: Text = {
     ]
   },
   exp: {
-    title: 'Experience', sub: 'From automotive to industrial automation, always where software meets hardware.', current: 'today',
+    title: "Experience", sub: "From automotive to industrial automation, always where software meets hardware.", current: "today",
     items: [
-      { role: 'Technical Platform Owner, AI & Digital Platform', d: 'Strategy and roadmap for the Digital Platform; end-to-end lead of AI and Industry 4.0 solutions. Central technical interface between frontend, PLC, hardware and management. Supervising two master theses, interns and working students.' },
-      { role: 'Software Engineer & Trainer, AI & Digitalization', d: 'Designed and led trainings in factory automation, AI and machine connectivity. Technical lead of a deep-learning assembly and quality monitoring system; process automation cutting manual effort by 80%; Azure infrastructure.' },
-      { role: 'Master thesis student', d: 'Camera-based 6DoF position measurement with computer vision. Grade 1.3, invention disclosure filed.' },
-      { role: 'Research assistant', d: 'DenseNet and U-Net models for tumour segmentation; automated preprocessing of medical image datasets.' },
-      { role: 'Working student & intern', d: 'Deep-learning models in PyTorch on Databricks, explainable layer visualisation, contour detection integrated into an annotation tool.' },
-      { role: 'Working student & bachelor thesis', d: 'Development and testing of Android Automotive infotainment apps; driver distraction and drowsiness detection, grade 1.1.' },
-      { role: 'Intern', d: 'Lab automation in agile software development; automated test scenarios with Jenkins CI.' },
-      { role: 'Working student', d: 'Data generation and pixel labelling of large datasets for attention-detection neural networks.' }
+      { role: "Technical Platform Owner, AI & Digital Platform", points: [
+        "Own the strategy and roadmap of the “Digital Platform”; end-to-end lead of AI and Industry 4.0 solutions from concept to production.",
+        "Built and lead the software team for the hydraulic training system Fluid+: Python SDK, FastAPI gateway, real-time WebSocket telemetry and a React frontend on ctrlX CORE, the base for scalable, AI-ready training platforms.",
+        "Central technical interface between frontend, PLC, hardware and management: faster alignment, clear requirements, quicker decisions.",
+        "AI-supported AR assembly assistance (YOLO-OBB, computer vision) to reduce errors in hydraulic pump assembly: proof-of-concept milestone reached, international rollout in preparation.",
+        "Multi-agent RAG knowledge assistant (Neo4j knowledge graph, hybrid BM25/dense search, Azure Container Apps) that greatly shortens employees’ access to knowledge.",
+        "Supervising two master theses, interns and working students in applied AI research."] },
+      { role: "Software Engineer & Trainer, AI & Digitalization", points: [
+        "Designed and led trainings in factory automation, AI and machine connectivity for specialists and customers.",
+        "Led development of an LLM-based chatbot for digital learning, from prototype to deployment in the Azure cloud.",
+        "Software process automation: 80% less manual effort in recurring workflows.",
+        "Managed and optimised the Azure cloud infrastructure (resources, security, cost).",
+        "Technical lead of a deep-learning system for assembly and quality monitoring (PyTorch, OpenCV, YOLO) with real-time defect detection.",
+        "Built data-analytics solutions as a basis for data-driven decisions.",
+        "Mentored a working-student project on predictive maintenance (sensors, data acquisition, prototyping)."] },
+      { role: "Master thesis student", points: [
+        "“Camera-based 6DoF position measurement: a computer vision approach” · grade 1.3",
+        "Camera calibration; researched and implemented a new method for 6DoF position measurement.",
+        "Invention disclosure filed on 1 December 2023."] },
+      { role: "Research assistant", points: [
+        "Automated preprocessing of medical image datasets (NiBabel, LIFEx), greatly reducing manual steps.",
+        "Implemented DenseNet and U-Net models for tumour segmentation; evaluated and interpreted the results."] },
+      { role: "Intern", points: [
+        "Trained a DNN framework for contour detection of refrigerator products.",
+        "Integrated the framework into an annotation tool for more efficient data preparation."] },
+      { role: "Working student", points: [
+        "Developed deep-learning models (PyTorch) and improved model performance on Databricks.",
+        "Visualised layers and feature vectors to make model decisions explainable."] },
+      { role: "Working student", points: [
+        "Developed and tested infotainment apps for Android Automotive.",
+        "Took the bachelor thesis further towards product maturity."] },
+      { role: "Bachelor thesis student", points: [
+        "“Driver Distraction and Drowsiness Detection in Android Automotive Head Unit” · grade 1.1",
+        "Android app using deep learning (TensorFlow) and computer vision (OpenCV / Vision API) to detect driver distraction and drowsiness in real time."] },
+      { role: "Intern", points: [
+        "Lab automation in professional agile software development.",
+        "Automated test scenarios with CI integration (Jenkins): higher test coverage, fewer manual tests."] },
+      { role: "Working student", points: [
+        "Data generation and pixel labelling of large datasets to train neural networks for attention detection."] }
     ]
   },
   edu: {
-    title: 'Education',
+    title: "Education",
     items: [
-      { degree: 'PhD (Dr.-Ing.)', detail: 'Karlsruhe Institute of Technology (KIT), ifab · industrial PhD with Bosch Rexroth AG', grade: 'in progress' },
-      { degree: 'M.Sc. Information Systems Engineering', detail: 'Ulm University · learning methods & pattern recognition · Erasmus+ at the University of Oulu, Finland', grade: 'Grade 1.8' },
-      { degree: 'B.Eng. Mechatronics', detail: 'Technische Hochschule Ulm · mechatronic systems in vehicles', grade: 'Thesis 1.1' },
-      { degree: 'University entrance qualification (Bac), technical', detail: 'Lycée Ksibet El Mediouni', grade: 'Grade 2.5' }
+      { degree: "PhD (Dr.-Ing.)", detail: "Karlsruhe Institute of Technology (KIT), ifab · industrial PhD with Bosch Rexroth AG, Ulm · Research: human-centred AI architecture for industrial knowledge management (computer vision, LLMs, knowledge graphs, multi-agent systems)", grade: "in progress" },
+      { degree: "M.Sc. Information Systems Engineering", detail: "Ulm University · specialisation in learning methods and pattern recognition · 09–12/2022 Erasmus+ at the University of Oulu, Finland", grade: "Grade 1.8" },
+      { degree: "B.Eng. Mechatronics", detail: "Technische Hochschule Ulm · specialisation in mechatronic systems in vehicles · bachelor thesis graded 1.1", grade: "Grade 2.5" },
+      { degree: "University entrance qualification (Abitur)", detail: "Lycée Ksibet El Mediouni, Tunisia · technical specialisation", grade: "Grade 2.5" }
     ]
   },
   research: { title: 'Research & publications', submitted: 'submitted', awards: ['Ernst-Wilken-Stiftung scholarship, 2021–2023', 'Invention disclosure in computer vision, 2023'] },
@@ -166,25 +199,56 @@ const de: Text = {
     ]
   },
   exp: {
-    title: 'Berufserfahrung', sub: 'Von Automotive bis Industrieautomation, immer dort, wo Software auf Hardware trifft.', current: 'heute',
+    title: "Berufserfahrung", sub: "Von Automotive bis Industrieautomation, immer dort, wo Software auf Hardware trifft.", current: "heute",
     items: [
-      { role: 'Technical Platform Owner – AI & Digital Platform', d: 'Strategie und Roadmap der Digital Platform; End-to-End-Leitung von KI- und Industrie-4.0-Lösungen. Zentrale technische Schnittstelle zwischen Frontend, SPS, Hardware und Management. Betreuung von zwei Masterarbeiten, Praktikanten und Werkstudierenden.' },
-      { role: 'Software-Engineer & Trainer – AI & Digitalization', d: 'Konzeption und Leitung von Trainings zu Fabrikautomation, KI und Maschinenvernetzung. Technische Leitung eines Deep-Learning-Systems zur Montage- und Qualitätsüberwachung; Prozessautomatisierung mit 80 % weniger manuellem Aufwand; Azure-Infrastruktur.' },
-      { role: 'Masterand', d: 'Kamerabasierte 6DoF-Positionsbestimmung mit Computer Vision. Note 1,3, Erfindungsmeldung eingereicht.' },
-      { role: 'Wissenschaftliche Hilfskraft', d: 'DenseNet- und U-Net-Modelle zur Tumorsegmentierung; automatisierte Vorverarbeitung medizinischer Bilddatensätze.' },
-      { role: 'Werkstudent & Praktikant', d: 'Deep-Learning-Modelle mit PyTorch auf Databricks, erklärbare Layer-Visualisierung, Konturerkennung integriert in ein Annotationstool.' },
-      { role: 'Werkstudent & Bachelorand', d: 'Entwicklung und Test von Infotainment-Apps für Android Automotive; Erkennung von Fahrerablenkung und Müdigkeit, Note 1,1.' },
-      { role: 'Praktikant', d: 'Laborautomatisierung in agiler Softwareentwicklung; automatisierte Testszenarien mit Jenkins CI.' },
-      { role: 'Werkstudent', d: 'Datengenerierung und Pixel-Labelling großer Datensätze für neuronale Netze zur Aufmerksamkeitserkennung.' }
+      { role: "Technical Platform Owner – AI & Digital Platform", points: [
+        "Verantwortung für Strategie & Roadmap der „Digital Platform“; End-to-End-Leitung von KI- und Industrie-4.0-Lösungen von der Konzeption bis zum produktiven Einsatz.",
+        "Aufbau & fachliche Führung des Software-Teams für das hydraulische Trainingssystem „Fluid+“: Python-SDK, FastAPI-Gateway, WebSocket-Echtzeit-Telemetrie, React-Frontend auf ctrlX CORE – Grundlage für skalierbare, KI-fähige Trainingsplattformen.",
+        "Zentrale technische Schnittstelle zwischen Frontend, SPS/PLC, Hardware und Management – beschleunigte Abstimmung, klare Anforderungen, schnellere Entscheidungen.",
+        "KI-gestützte AR-Montageassistenz (YOLO-OBB, Computer Vision) zur Fehlerreduktion und Qualitätssicherung in der Hydraulikpumpen-Montage – Proof-of-Concept-Meilenstein erreicht, internationaler Rollout in Vorbereitung.",
+        "Multi-Agenten-RAG-Wissensassistent (Neo4j Knowledge Graph, hybride BM25/Dense-Suche, Azure Container Apps) – verkürzt den Wissenszugriff für Mitarbeitende erheblich.",
+        "Fachliche Betreuung von zwei Masterarbeiten sowie Praktikanten und Werkstudierenden in angewandter KI-Forschung."] },
+      { role: "Software-Engineer & Trainer – AI & Digitalization", points: [
+        "Konzeption & Leitung von Trainings in Fabrikautomation, KI und Maschinenvernetzung für Fachkräfte und Kunden.",
+        "Entwicklungsleitung eines LLM-basierten Chatbots für digitales Lernen – vom Prototyp bis zum Deployment in der Azure-Cloud.",
+        "Prozessautomatisierung per Software: 80 % weniger manueller Aufwand in wiederkehrenden Abläufen.",
+        "Verwaltung & Optimierung der Azure-Cloud-Infrastruktur (Ressourcen, Sicherheit, Kosten).",
+        "Technische Leitung eines Deep-Learning-Systems zur Montage- & Qualitätsüberwachung (PyTorch, OpenCV, YOLO) – automatisierte Fehlererkennung in Echtzeit.",
+        "Entwicklung von Data-Analytics-Lösungen als Grundlage datenbasierter Entscheidungen.",
+        "Mentoring eines Werkstudentenprojekts „Predictive Maintenance“ (Sensorik, Datenerfassung, Prototyping)."] },
+      { role: "Masterand", points: [
+        "„Camera-based 6DoF position measurement: a computer vision approach“ · Note 1,3",
+        "Kamerakalibrierung; Erforschung & Implementierung einer neuen Methode zur 6DoF-Positionsbestimmung.",
+        "Erfindungsmeldung eingereicht am 01.12.2023."] },
+      { role: "Wissenschaftliche Hilfskraft", points: [
+        "Automatisierung der Vorverarbeitung medizinischer Bilddatensätze (NiBabel, LIFEx) – deutliche Reduktion manueller Arbeitsschritte.",
+        "Implementierung von DenseNet- und U-Net-Modellen zur Tumorsegmentierung; Auswertung und Interpretation der Ergebnisse."] },
+      { role: "Praktikant", points: [
+        "Training eines DNN-Frameworks zur Konturenerkennung von Kühlschrankprodukten.",
+        "Integration des Frameworks in ein Annotationstool – effizientere Datenaufbereitung."] },
+      { role: "Werkstudent", points: [
+        "Entwicklung von Deep-Learning-Modellen (PyTorch) und Steigerung der Modell-Performance auf Databricks.",
+        "Visualisierung von Layern und Feature-Vektoren für erklärbare Modellentscheidungen."] },
+      { role: "Werkstudent", points: [
+        "Entwicklung & Testing von Infotainment-Apps (Android Automotive).",
+        "Weiterentwicklung der Bachelor-Thesis in Richtung Produktreife."] },
+      { role: "Bachelorand", points: [
+        "„Driver Distraction and Drowsiness Detection in Android Automotive Head Unit“ · Note 1,1",
+        "Entwicklung einer Android-App mit Deep Learning (TensorFlow) und Computer Vision (OpenCV / Vision API) zur Echtzeit-Erkennung von Fahrer-Ablenkung und Müdigkeit."] },
+      { role: "Praktikant", points: [
+        "Laborautomatisierung in professioneller agiler Software-Entwicklung.",
+        "Erstellung automatisierter Testszenarien mit CI-Anbindung (Jenkins) – höhere Testabdeckung, weniger manuelle Tests."] },
+      { role: "Werkstudent", points: [
+        "Datengenerierung & Pixel-Labelling großer Datensätze als Trainingsgrundlage neuronaler Netze zur Aufmerksamkeitserkennung."] }
     ]
   },
   edu: {
-    title: 'Ausbildung',
+    title: "Ausbildung",
     items: [
-      { degree: 'Promotion (Dr.-Ing.)', detail: 'Karlsruher Institut für Technologie (KIT), ifab · Industriepromotion mit Bosch Rexroth AG', grade: 'laufend' },
-      { degree: 'M.Sc. Informationssystemtechnik', detail: 'Universität Ulm · Lernverfahren und Mustererkennung · Erasmus+ an der University of Oulu, Finnland', grade: 'Note 1,8' },
-      { degree: 'B.Eng. Mechatronik', detail: 'Technische Hochschule Ulm · Mechatronische Systeme im Fahrzeug', grade: 'Bachelorarbeit 1,1' },
-      { degree: 'Allgemeine Hochschulreife, technische Vertiefung', detail: 'Lycée Ksibet El Mediouni', grade: 'Note 2,5' }
+      { degree: "Promotion (Dr.-Ing.)", detail: "Karlsruher Institut für Technologie (KIT), ifab · Industriepromotion in Kooperation mit Bosch Rexroth AG, Ulm · Forschung: Menschenzentrierte KI-Architektur für industrielles Wissensmanagement (Computer Vision, LLMs, Knowledge Graphs, Multi-Agenten-Systeme)", grade: "laufend" },
+      { degree: "M.Sc. Informationssystemtechnik", detail: "Universität Ulm · Vertiefung „Lernverfahren und Mustererkennung“ · 09–12/2022 Erasmus+, University of Oulu, Finnland", grade: "Note 1,8" },
+      { degree: "B.Eng. Mechatronik", detail: "Technische Hochschule Ulm · Vertiefung „Mechatronische Systeme im Fahrzeug“ · Bachelorarbeit mit Note 1,1", grade: "Note 2,5" },
+      { degree: "Allgemeine Hochschulreife", detail: "Lycée Ksibet El Mediouni, Tunesien · Abitur mit technischer Vertiefung", grade: "Note 2,5" }
     ]
   },
   research: { title: 'Forschung & Publikationen', submitted: 'eingereicht', awards: ['Stipendium der Ernst-Wilken-Stiftung, 2021–2023', 'Erfindungsmeldung Computer Vision, 2023'] },
@@ -235,25 +299,56 @@ const fr: Text = {
     ]
   },
   exp: {
-    title: 'Expérience', sub: 'De l’automobile à l’automatisation industrielle, toujours là où le logiciel rencontre le matériel.', current: 'aujourd’hui',
+    title: "Expérience", sub: "De l’automobile à l’automatisation industrielle, toujours là où le logiciel rencontre le matériel.", current: "aujourd’hui",
     items: [
-      { role: 'Technical Platform Owner – IA & Digital Platform', d: 'Stratégie et feuille de route de la Digital Platform ; pilotage de bout en bout de solutions d’IA et d’Industrie 4.0. Interface technique centrale entre frontend, automates, matériel et management. Encadrement de deux mémoires de master, de stagiaires et d’étudiants salariés.' },
-      { role: 'Ingénieur logiciel & formateur – IA & digitalisation', d: 'Conception et animation de formations en automatisation industrielle, IA et connectivité des machines. Direction technique d’un système de deep learning pour la surveillance du montage et de la qualité ; automatisation réduisant l’effort manuel de 80 % ; infrastructure Azure.' },
-      { role: 'Mémoire de master', d: 'Mesure de position 6DoF par vision par ordinateur. Note 1,3, déclaration d’invention déposée.' },
-      { role: 'Assistant de recherche', d: 'Modèles DenseNet et U-Net pour la segmentation de tumeurs ; prétraitement automatisé de jeux de données d’imagerie médicale.' },
-      { role: 'Étudiant salarié & stagiaire', d: 'Modèles de deep learning avec PyTorch sur Databricks, visualisation explicable des couches, détection de contours intégrée à un outil d’annotation.' },
-      { role: 'Étudiant salarié & mémoire de licence', d: 'Développement et test d’applications d’infodivertissement Android Automotive ; détection de la distraction et de la somnolence, note 1,1.' },
-      { role: 'Stagiaire', d: 'Automatisation de laboratoire en développement agile ; scénarios de test automatisés avec Jenkins CI.' },
-      { role: 'Étudiant salarié', d: 'Génération de données et annotation au pixel de grands jeux de données pour des réseaux de détection de l’attention.' }
+      { role: "Technical Platform Owner – IA & Digital Platform", points: [
+        "Responsable de la stratégie et de la feuille de route de la « Digital Platform » ; pilotage de bout en bout de solutions d’IA et d’Industrie 4.0, de la conception à la production.",
+        "Mise en place et direction de l’équipe logicielle du système de formation hydraulique Fluid+ : SDK Python, passerelle FastAPI, télémétrie WebSocket en temps réel et frontend React sur ctrlX CORE, base de plateformes de formation évolutives et prêtes pour l’IA.",
+        "Interface technique centrale entre frontend, automates, matériel et management : coordination plus rapide, exigences claires, décisions accélérées.",
+        "Assistance au montage en RA par l’IA (YOLO-OBB, vision par ordinateur) pour réduire les erreurs dans le montage de pompes hydrauliques : preuve de concept validée, déploiement international en préparation.",
+        "Assistant de connaissances RAG multi-agents (graphe Neo4j, recherche hybride BM25/dense, Azure Container Apps) qui accélère nettement l’accès au savoir des collaborateurs.",
+        "Encadrement de deux mémoires de master, de stagiaires et d’étudiants salariés en recherche appliquée en IA."] },
+      { role: "Ingénieur logiciel & formateur – IA & digitalisation", points: [
+        "Conception et animation de formations en automatisation industrielle, IA et connectivité des machines pour des spécialistes et des clients.",
+        "Direction du développement d’un chatbot LLM pour l’apprentissage numérique, du prototype au déploiement dans le cloud Azure.",
+        "Automatisation logicielle des processus : 80 % d’effort manuel en moins sur les tâches récurrentes.",
+        "Gestion et optimisation de l’infrastructure cloud Azure (ressources, sécurité, coûts).",
+        "Direction technique d’un système de deep learning pour la surveillance du montage et de la qualité (PyTorch, OpenCV, YOLO), avec détection des défauts en temps réel.",
+        "Développement de solutions d’analyse de données comme base de décisions fondées sur les données.",
+        "Mentorat d’un projet d’étudiant salarié en maintenance prédictive (capteurs, acquisition de données, prototypage)."] },
+      { role: "Mémoire de master", points: [
+        "« Camera-based 6DoF position measurement: a computer vision approach » · note 1,3",
+        "Calibration de caméra ; recherche et mise en œuvre d’une nouvelle méthode de mesure de position 6DoF.",
+        "Déclaration d’invention déposée le 1er décembre 2023."] },
+      { role: "Assistant de recherche", points: [
+        "Automatisation du prétraitement de jeux de données d’imagerie médicale (NiBabel, LIFEx), avec une nette réduction des étapes manuelles.",
+        "Implémentation de modèles DenseNet et U-Net pour la segmentation de tumeurs ; évaluation et interprétation des résultats."] },
+      { role: "Stagiaire", points: [
+        "Entraînement d’un framework DNN de détection de contours de réfrigérateurs.",
+        "Intégration du framework dans un outil d’annotation pour une préparation des données plus efficace."] },
+      { role: "Étudiant salarié", points: [
+        "Développement de modèles de deep learning (PyTorch) et amélioration de leurs performances sur Databricks.",
+        "Visualisation des couches et des vecteurs de caractéristiques pour expliquer les décisions du modèle."] },
+      { role: "Étudiant salarié", points: [
+        "Développement et test d’applications d’infodivertissement pour Android Automotive.",
+        "Poursuite du mémoire de licence vers la maturité produit."] },
+      { role: "Mémoire de licence", points: [
+        "« Driver Distraction and Drowsiness Detection in Android Automotive Head Unit » · note 1,1",
+        "Application Android utilisant le deep learning (TensorFlow) et la vision par ordinateur (OpenCV / Vision API) pour détecter en temps réel la distraction et la somnolence du conducteur."] },
+      { role: "Stagiaire", points: [
+        "Automatisation de laboratoire dans un développement logiciel agile professionnel.",
+        "Scénarios de test automatisés avec intégration CI (Jenkins) : meilleure couverture, moins de tests manuels."] },
+      { role: "Étudiant salarié", points: [
+        "Génération de données et annotation au pixel de grands jeux de données pour entraîner des réseaux de détection de l’attention."] }
     ]
   },
   edu: {
-    title: 'Formation',
+    title: "Formation",
     items: [
-      { degree: 'Doctorat (Dr.-Ing.)', detail: 'Institut de technologie de Karlsruhe (KIT), ifab · doctorat industriel avec Bosch Rexroth AG', grade: 'en cours' },
-      { degree: 'M.Sc. Ingénierie des systèmes d’information', detail: 'Université d’Ulm · apprentissage automatique & reconnaissance de formes · Erasmus+ à l’Université d’Oulu, Finlande', grade: 'Note 1,8' },
-      { degree: 'B.Eng. Mécatronique', detail: 'Technische Hochschule Ulm · systèmes mécatroniques pour véhicules', grade: 'Mémoire 1,1' },
-      { degree: 'Baccalauréat, section technique', detail: 'Lycée Ksibet El Mediouni', grade: 'Note 2,5' }
+      { degree: "Doctorat (Dr.-Ing.)", detail: "Institut de technologie de Karlsruhe (KIT), ifab · doctorat industriel avec Bosch Rexroth AG, Ulm · Recherche : architecture d’IA centrée sur l’humain pour la gestion des connaissances industrielles (vision par ordinateur, LLM, graphes de connaissances, systèmes multi-agents)", grade: "en cours" },
+      { degree: "M.Sc. Ingénierie des systèmes d’information", detail: "Université d’Ulm · spécialisation apprentissage automatique et reconnaissance de formes · 09–12/2022 Erasmus+ à l’Université d’Oulu, Finlande", grade: "Note 1,8" },
+      { degree: "B.Eng. Mécatronique", detail: "Technische Hochschule Ulm · spécialisation systèmes mécatroniques pour véhicules · mémoire noté 1,1", grade: "Note 2,5" },
+      { degree: "Baccalauréat", detail: "Lycée Ksibet El Mediouni, Tunisie · section technique", grade: "Note 2,5" }
     ]
   },
   research: { title: 'Recherche & publications', submitted: 'soumis', awards: ['Bourse de la Ernst-Wilken-Stiftung, 2021–2023', 'Déclaration d’invention en vision par ordinateur, 2023'] },
@@ -304,25 +399,56 @@ const ar: Text = {
     ]
   },
   exp: {
-    title: 'الخبرة المهنية', sub: 'من صناعة السيارات إلى الأتمتة الصناعية، دائماً حيث تلتقي البرمجيات بالعتاد.', current: 'حتى الآن',
+    title: "الخبرة المهنية", sub: "من صناعة السيارات إلى الأتمتة الصناعية، دائماً حيث تلتقي البرمجيات بالعتاد.", current: "حتى الآن",
     items: [
-      { role: 'مالك المنصة التقنية – الذكاء الاصطناعي والمنصة الرقمية', d: 'استراتيجية المنصة الرقمية وخارطة طريقها؛ قيادة حلول الذكاء الاصطناعي والصناعة 4.0 من البداية إلى النهاية. واجهة تقنية مركزية بين الواجهات الأمامية ووحدات التحكم والعتاد والإدارة. الإشراف على رسالتي ماجستير ومتدرّبين وطلاب عاملين.' },
-      { role: 'مهندس برمجيات ومدرّب – الذكاء الاصطناعي والرقمنة', d: 'تصميم وتقديم دورات في أتمتة المصانع والذكاء الاصطناعي وربط الآلات. القيادة التقنية لنظام تعلّم عميق لمراقبة التجميع والجودة؛ أتمتة خفّضت الجهد اليدوي بنسبة 80٪؛ إدارة بنية Azure.' },
-      { role: 'طالب رسالة ماجستير', d: 'قياس الموضع بست درجات حرية بالرؤية الحاسوبية. العلامة 1.3، مع إفصاح عن اختراع.' },
-      { role: 'مساعد بحث', d: 'نماذج DenseNet وU-Net لتجزئة الأورام؛ أتمتة المعالجة المسبقة لبيانات الصور الطبية.' },
-      { role: 'طالب عامل ومتدرّب', d: 'نماذج تعلّم عميق بـ PyTorch على Databricks، وتصوير قابل للتفسير للطبقات، وكشف الحواف مدمج في أداة توسيم.' },
-      { role: 'طالب عامل ورسالة بكالوريوس', d: 'تطوير واختبار تطبيقات ترفيه ومعلومات لنظام Android Automotive؛ كشف تشتّت السائق ونعاسه، العلامة 1.1.' },
-      { role: 'متدرّب', d: 'أتمتة المختبرات في تطوير برمجيات رشيق؛ سيناريوهات اختبار مؤتمتة باستخدام Jenkins CI.' },
-      { role: 'طالب عامل', d: 'توليد البيانات وتوسيمها على مستوى البكسل لمجموعات بيانات كبيرة لتدريب شبكات كشف الانتباه.' }
+      { role: "مالك المنصة التقنية – الذكاء الاصطناعي والمنصة الرقمية", points: [
+        "مسؤول عن استراتيجية «المنصة الرقمية» وخارطة طريقها، وقيادة حلول الذكاء الاصطناعي والصناعة 4.0 من الفكرة حتى التشغيل الفعلي.",
+        "بناء فريق البرمجيات لنظام التدريب الهيدروليكي Fluid+ وقيادته تقنياً: Python SDK وبوابة FastAPI وقياس فوري عبر WebSocket وواجهة React على ctrlX CORE، أساساً لمنصات تدريب قابلة للتوسع وجاهزة للذكاء الاصطناعي.",
+        "واجهة تقنية مركزية بين الواجهات الأمامية ووحدات التحكم والعتاد والإدارة: تنسيق أسرع ومتطلبات أوضح وقرارات أسرع.",
+        "مساعدة التجميع بالواقع المعزز والذكاء الاصطناعي (YOLO-OBB، الرؤية الحاسوبية) لتقليل الأخطاء في تجميع المضخات الهيدروليكية: تم بلوغ مرحلة إثبات المفهوم، والتحضير جارٍ للتعميم الدولي.",
+        "مساعد معرفي متعدد الوكلاء بتقنية RAG (رسم معرفي Neo4j، بحث هجين BM25 وكثيف، Azure Container Apps) يختصر بشكل كبير وصول الموظفين إلى المعرفة.",
+        "الإشراف على رسالتي ماجستير ومتدرّبين وطلاب عاملين في البحث التطبيقي في الذكاء الاصطناعي."] },
+      { role: "مهندس برمجيات ومدرّب – الذكاء الاصطناعي والرقمنة", points: [
+        "تصميم وتقديم دورات في أتمتة المصانع والذكاء الاصطناعي وربط الآلات للمختصين والعملاء.",
+        "قيادة تطوير روبوت محادثة قائم على النماذج اللغوية الكبيرة للتعلّم الرقمي، من النموذج الأولي حتى النشر على سحابة Azure.",
+        "أتمتة العمليات برمجياً: خفض الجهد اليدوي بنسبة 80٪ في المهام المتكررة.",
+        "إدارة البنية السحابية على Azure وتحسينها (الموارد، الأمان، التكاليف).",
+        "القيادة التقنية لنظام تعلّم عميق لمراقبة التجميع والجودة (PyTorch، OpenCV، YOLO) مع كشف فوري للأخطاء.",
+        "تطوير حلول لتحليل البيانات كأساس لاتخاذ قرارات قائمة على البيانات.",
+        "توجيه مشروع طالب عامل في الصيانة التنبؤية (المستشعرات، جمع البيانات، النماذج الأولية)."] },
+      { role: "طالب رسالة ماجستير", points: [
+        "«Camera-based 6DoF position measurement: a computer vision approach» · العلامة 1.3",
+        "معايرة الكاميرا، وبحث وتنفيذ طريقة جديدة لقياس الموضع بست درجات حرية (6DoF).",
+        "تقديم إفصاح عن اختراع في 1 ديسمبر 2023."] },
+      { role: "مساعد بحث", points: [
+        "أتمتة المعالجة المسبقة لبيانات الصور الطبية (NiBabel، LIFEx) مع تقليص كبير للخطوات اليدوية.",
+        "تنفيذ نماذج DenseNet وU-Net لتجزئة الأورام، وتقييم النتائج وتفسيرها."] },
+      { role: "متدرّب", points: [
+        "تدريب إطار شبكات عصبية عميقة لكشف حواف منتجات الثلاجات.",
+        "دمج الإطار في أداة توسيم لتحضير البيانات بكفاءة أكبر."] },
+      { role: "طالب عامل", points: [
+        "تطوير نماذج تعلّم عميق (PyTorch) وتحسين أدائها على Databricks.",
+        "تصوير الطبقات ومتجهات الخصائص لجعل قرارات النموذج قابلة للتفسير."] },
+      { role: "طالب عامل", points: [
+        "تطوير واختبار تطبيقات الترفيه والمعلومات لنظام Android Automotive.",
+        "تطوير مشروع رسالة البكالوريوس نحو جاهزية المنتج."] },
+      { role: "طالب رسالة بكالوريوس", points: [
+        "«Driver Distraction and Drowsiness Detection in Android Automotive Head Unit» · العلامة 1.1",
+        "تطبيق Android يعتمد التعلّم العميق (TensorFlow) والرؤية الحاسوبية (OpenCV / Vision API) لكشف تشتّت السائق ونعاسه في الوقت الفعلي."] },
+      { role: "متدرّب", points: [
+        "أتمتة المختبرات في تطوير برمجيات رشيق احترافي.",
+        "إنشاء سيناريوهات اختبار مؤتمتة مع ربط CI (Jenkins): تغطية اختبار أعلى واختبارات يدوية أقل."] },
+      { role: "طالب عامل", points: [
+        "توليد البيانات وتوسيمها على مستوى البكسل لمجموعات بيانات كبيرة لتدريب شبكات عصبية لكشف الانتباه."] }
     ]
   },
   edu: {
-    title: 'التعليم',
+    title: "التعليم",
     items: [
-      { degree: 'دكتوراه ⁦(Dr.-Ing.)⁩', detail: 'معهد كارلسروه للتكنولوجيا (KIT)، ifab · دكتوراه صناعية مع Bosch Rexroth AG', grade: 'جارية' },
-      { degree: 'ماجستير هندسة نظم المعلومات', detail: 'جامعة أولم · طرق التعلّم والتعرّف على الأنماط · إيراسموس+ في جامعة أولو، فنلندا', grade: 'العلامة 1.8' },
-      { degree: 'بكالوريوس هندسة الميكاترونيك', detail: 'الجامعة التقنية في أولم · الأنظمة الميكاترونية في المركبات', grade: 'الرسالة 1.1' },
-      { degree: 'البكالوريا، شعبة تقنية', detail: 'معهد قصيبة المديوني', grade: 'العلامة 2.5' }
+      { degree: "دكتوراه ⁦(Dr.-Ing.)⁩", detail: "معهد كارلسروه للتكنولوجيا (KIT)، ifab · دكتوراه صناعية بالتعاون مع Bosch Rexroth AG، أولم · البحث: بنية ذكاء اصطناعي تتمحور حول الإنسان لإدارة المعرفة الصناعية (الرؤية الحاسوبية، النماذج اللغوية الكبيرة، الرسوم المعرفية، الأنظمة متعددة الوكلاء)", grade: "جارية" },
+      { degree: "ماجستير هندسة نظم المعلومات", detail: "جامعة أولم · تخصص طرق التعلّم والتعرّف على الأنماط · 09–12/2022 إيراسموس+ في جامعة أولو، فنلندا", grade: "العلامة 1.8" },
+      { degree: "بكالوريوس هندسة الميكاترونيك", detail: "الجامعة التقنية في أولم · تخصص الأنظمة الميكاترونية في المركبات · رسالة البكالوريوس بعلامة 1.1", grade: "العلامة 2.5" },
+      { degree: "البكالوريا", detail: "معهد قصيبة المديوني، تونس · شعبة تقنية", grade: "العلامة 2.5" }
     ]
   },
   research: { title: 'البحث والمنشورات', submitted: 'قيد المراجعة', awards: ['منحة مؤسسة إرنست فيلكن، 2021–2023', 'إفصاح عن اختراع في الرؤية الحاسوبية، 2023'] },

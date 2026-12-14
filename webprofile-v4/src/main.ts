@@ -2,7 +2,7 @@ import './style.css';
 import { CONFIG } from './config';
 import { ART, SUBJECT } from './art';
 import {
-  TEXT, LANGS, NAME, STATS, PROJECTS, JOBS, EDU_PERIODS, PUBS, SKILL_ITEMS, type Lang, type Text
+  TEXT, LANGS, NAME, STATS, PROJECTS, JOBS, EDU_PERIODS, PUBS, SKILL_ITEMS, VOLUNTEER_PERIODS, type Lang, type Text
 } from './content';
 import { esc, initialLang, saveLang, applyLangAttrs, cvHref } from './shared';
 
@@ -22,7 +22,7 @@ const tag = (label: string, conf?: number, cls = '') =>
 /** Escape text, then box the organisations it names. */
 function detectOrgs(text: string) {
   return esc(text).replace(/Bosch Rexroth|KIT\b/g, m =>
-    `<span class="det det-inline org">${m}${tag(m === 'KIT' ? 'org:research' : 'org:industry', m === 'KIT' ? 0.96 : 0.97, 'c2')}</span>`);
+    `<span class="orgwrap"><span class="det det-inline org seen">${m}</span><span class="itag" dir="ltr" aria-hidden="true">${m === 'KIT' ? 'org:research 0.96' : 'org:industry 0.97'}</span></span>`);
 }
 
 function langSwitch(t: Text, cls: string) {
@@ -31,9 +31,11 @@ function langSwitch(t: Text, cls: string) {
 }
 
 function subject() {
-  return CONFIG.photo
-    ? `<img src="${esc(import.meta.env.BASE_URL + CONFIG.photo)}" alt="${esc(NAME)}" width="800" height="1000">`
-    : SUBJECT;
+  if (!CONFIG.photo) return `<div class="subject-img">${SUBJECT}</div>`;
+  return `<div class="subject-img photo">
+    <img src="${esc(import.meta.env.BASE_URL + CONFIG.photo)}" alt="${esc(NAME)}" width="412" height="412">
+    <span class="face det k-mint" aria-hidden="true">${tag('face', 0.99)}</span>
+  </div>`;
 }
 
 function render() {
@@ -78,7 +80,7 @@ function render() {
 
           <div class="hero-grid">
             <figure class="subject det seen">
-              <div class="subject-img">${subject()}</div>
+              ${subject()}
               ${tag('researcher', 0.98)}
             </figure>
 
@@ -95,7 +97,7 @@ function render() {
           </div>
 
           <dl class="readout">${STATS.map((n, i) => `
-            <div class="det"><dt dir="ltr">${esc(n)}</dt><dd>${esc(t.stats[i])}</dd>${tag(['papers', 'invention', 'theses', 'automation'][i])}</div>`).join('')}
+            <div class="det k-mint"><dt dir="ltr">${esc(n)}</dt><dd>${esc(t.stats[i])}</dd>${tag(['papers', 'invention', 'theses', 'automation'][i])}</div>`).join('')}
           </dl>
           <div class="hud hud-bottom" dir="ltr" aria-hidden="true"><span>${esc(t.hero.based)} · ${esc(t.hero.basedSub)}</span><span class="coords">x 0000 · y 0000</span></div>
         </div>
@@ -106,7 +108,7 @@ function render() {
       <div class="wrap">
         <div class="section-head"><h2 id="focus-h">${esc(t.focus.title)}</h2><p>${esc(t.focus.sub)}</p></div>
         <div class="grid-3">${t.focus.items.map((f, i) => `
-          <article class="focus det">${tag(FOCUS_CLASS[i])}<h3>${esc(f.t)}</h3><p>${esc(f.d)}</p></article>`).join('')}
+          <article class="focus det k-violet">${tag(FOCUS_CLASS[i])}<h3>${esc(f.t)}</h3><p>${esc(f.d)}</p></article>`).join('')}
         </div>
       </div>
     </section>
@@ -134,7 +136,7 @@ function render() {
           ${t.exp.items.map((e, i) => `
           <li class="job" data-id="${String(i + 1).padStart(2, '0')}">
             <div class="job-when"><span class="period" dir="ltr">${esc(JOBS[i].period)}${i === 0 ? ' ' + esc(t.exp.current) : ''}</span><span class="org">${esc(JOBS[i].org)}</span></div>
-            <div class="job-what"><h3>${esc(e.role)}</h3><p>${esc(e.d)}</p></div>
+            <div class="job-what"><h3>${esc(e.role)}</h3><ul class="points">${e.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>
           </li>`).join('')}
         </ol>
       </div>
@@ -144,7 +146,7 @@ function render() {
       <div class="wrap two-col">
         <div>
           <h2 class="h-sm">${esc(t.edu.title)}</h2>
-          <ul class="list">${t.edu.items.slice(0, 3).map((e, i) => `
+          <ul class="list">${t.edu.items.map((e, i) => `
             <li><span class="when" dir="ltr">${esc(EDU_PERIODS[i])}${i === 0 ? ' ' + esc(t.exp.current) : ''}</span><h3>${esc(e.degree)}</h3><p>${esc(e.detail)}</p><span class="grade">${esc(e.grade)}</span></li>`).join('')}
           </ul>
         </div>
@@ -154,6 +156,8 @@ function render() {
             <li><span class="when"><bdi dir="ltr">${esc(p.venue)}</bdi>${p.status ? ` · <em>${esc(t.research.submitted)}</em>` : ''}</span><h3 dir="ltr">${esc(p.title)}</h3><p dir="ltr">${esc(p.authors)}</p></li>`).join('')}
           </ul>
           <ul class="awards">${t.research.awards.map(a => `<li>${esc(a)}</li>`).join('')}</ul>
+          <h3 class="sub-h">${esc(t.cv.volunteering)}</h3>
+          <ul class="list compact">${t.cv.volunteerItems.map((v, i) => `<li><span class="when" dir="ltr">${esc(VOLUNTEER_PERIODS[i])}</span><p>${esc(v)}</p></li>`).join('')}</ul>
         </div>
       </div>
     </section>
@@ -163,7 +167,7 @@ function render() {
         <div class="section-head"><h2 id="skills-h">${esc(t.skills.title)}</h2></div>
         <div class="grid-3">${t.skills.groups.map((g, i) => {
           const raw = i === 1 ? t.skills.programming : i === 5 ? t.skills.languages : SKILL_ITEMS[i];
-          return `<div class="skill det">${tag(SKILL_CLASS[i])}<h3>${esc(g)}</h3><ul class="chips">${raw.split(' · ').map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>`;
+          return `<div class="skill det k-mint">${tag(SKILL_CLASS[i])}<h3>${esc(g)}</h3><ul class="chips">${raw.split(' · ').map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>`;
         }).join('')}
         </div>
       </div>

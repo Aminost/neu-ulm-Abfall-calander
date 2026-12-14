@@ -21,7 +21,7 @@ function render() {
   ].filter(Boolean).map(x => `<li dir="ltr">${x}</li>`).join('');
 
   const row = (when: string, title: string, sub: string, body = '') => `
-    <div class="row"><div class="when" dir="ltr">${when}</div><div class="what"><h3>${title}</h3>${sub ? `<p class="sub">${sub}</p>` : ''}${body ? `<p>${body}</p>` : ''}</div></div>`;
+    <div class="row"><div class="when" dir="ltr">${when}</div><div class="what"><h3>${title}</h3>${sub ? `<p class="sub">${sub}</p>` : ''}${body ? `<div class="body">${body}</div>` : ''}</div></div>`;
 
   document.getElementById('cv')!.innerHTML = `
   <div class="toolbar no-print">
@@ -45,7 +45,7 @@ function render() {
     <section><h2>${esc(c.profile)}</h2><p class="profile">${esc(c.profileText)}</p></section>
 
     <section><h2>${esc(c.experience)}</h2>
-      ${t.exp.items.map((e, i) => row(esc(JOBS[i].period) + (i === 0 ? ' ' + esc(t.exp.current) : ''), esc(e.role), esc(JOBS[i].org), esc(e.d))).join('')}
+      ${t.exp.items.map((e, i) => row(esc(JOBS[i].period) + (i === 0 ? ' ' + esc(t.exp.current) : ''), esc(e.role), esc(JOBS[i].org), `<ul class="pts">${e.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>`)).join('')}
     </section>
 
     <section><h2>${esc(c.education)}</h2>

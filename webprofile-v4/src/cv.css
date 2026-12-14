@@ -70,3 +70,14 @@ html[dir="rtl"] .when { text-align: right; }
   a { text-decoration: none; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+.pts { margin: 3px 0 0; padding-inline-start: 16px; }
+.pts li { margin: 1px 0; }
+.pts li::marker { color: var(--accent); }
+@media print { .pts li { margin: 0; } }
+@media print {
+  body { font-size: 10px; line-height: 1.42; }
+  section { margin-top: 10px; }
+  .row { padding: 2px 0; }
+  .pts { margin-top: 1px; }
+  .profile { font-size: 10px; }
+}
