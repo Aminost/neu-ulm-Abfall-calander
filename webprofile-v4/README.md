@@ -1,6 +1,6 @@
 # Mohamed Amine Guedria · Portfolio & CV
 
-Personal website: professional portfolio and printable CV in **English, Deutsch, Français and العربية** (right-to-left).
+Personal website styled as a live computer-vision camera feed (detection boxes, tracking, crosshair), plus a printable CV, in **English, Deutsch, Français and العربية** (right-to-left).
 
 - `index.html` – the portfolio (hero, focus areas, selected work, experience, education, research, skills, contact)
 - `cv.html` – a printable A4 CV in the same 4 languages ("Print / save as PDF")
@@ -13,7 +13,7 @@ Built with Vite + TypeScript. No framework, no runtime dependencies.
 |---|---|
 | Email (button hidden while empty), photo, LinkedIn/GitHub links | `src/config.ts` |
 | All text and translations | `src/content.ts` |
-| Project card graphics | `src/art.ts` |
+| Project feed graphics and hero silhouette | `src/art.ts` |
 | Colours, fonts, layout | `src/style.css` (site), `src/cv.css` (CV) |
 
 **Photo:** put e.g. `portrait.jpg` (4:5, about 960×1200) in `public/` and set `photo: 'portrait.jpg'` in `src/config.ts`. Without one, an "AG" monogram is shown.
